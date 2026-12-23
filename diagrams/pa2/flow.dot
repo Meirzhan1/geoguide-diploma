@@ -1,0 +1,25 @@
+digraph G {
+graph[bgcolor="white",pad=.18,nodesep=.36,ranksep=.45]
+node[shape=box,style="rounded,filled",fontname="Liberation Sans",fontsize=14,color="#427086",fontcolor="#12334b",fillcolor="#eff5fa",margin=".18,.12"]
+edge[fontname="Liberation Sans",fontsize=12,color="#395d70",fontcolor="#224c60",arrowsize=.75]
+
+a [label="Scan a photograph or search by name"]
+b [label="Select a place and confirm its ID",fillcolor="#dff4ed"]
+c [label="Validate language and question"]
+d [label="Filter by place and language\nRequire a source and verification date"]
+e [label="Show quotation and source",fillcolor="#dff4ed"]
+f [label="Explain the gap and invite a new question"]
+g [label="Offer retry, search or chat"]
+h [label="Prompt for input"]
+i [label="Report the outage and offer retry",fillcolor="#ffeed6"]
+a->b[label=" candidate or search result"]
+a->g[label=" uncertain"]
+g->b[label=" choose place"]
+g->a[label=" retry",constraint=false]
+b->c
+c->h[label=" empty"]
+c->d[label=" valid"]
+d->e[label=" one match"]
+d->f[label=" none or several"]
+d->i[label=" service unavailable"]
+}
