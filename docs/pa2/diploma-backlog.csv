@@ -1,0 +1,9 @@
+﻿Block,Item,Owner,Priority,Hours,Depends on,Work and evidence
+D1,D1-M,Meirzhan,High,30,C5,Extend verified records to twelve places and freeze sources
+D1,D1-B,Beknazar,High,30,C5,Collect licensed references and independent test sets
+D2,D2-M,Meirzhan,High,30,D1,"Freeze 144 questions, run paired answers and record claim scores"
+D2,D2-B,Beknazar,High,30,D1,Run held-out recognition and GPS comparison by site
+D3,D3-M,Meirzhan,Normal,30,D2,"Integrate ranking, saved places and reporting"
+D3,D3-B,Beknazar,Normal,30,D2,"Integrate preferences, alerts and platform limits"
+D4,D4-M,Meirzhan,High,30,D3,Score user tasks and prepare the evaluation report
+D4,D4-B,Beknazar,High,30,D3,"Run field trials, rebuild and document remaining defects"
