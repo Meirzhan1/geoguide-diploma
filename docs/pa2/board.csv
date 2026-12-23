@@ -1,0 +1,11 @@
+﻿ID,Owner,Priority,Weeks,Task,Hours,Dependency,Exit check,Sprint,Requirements,Related Sprint 2 tasks
+C1-M,Meirzhan,High,5,"Records, import and API",15,Scope review,Three cards open by ID. Clean build starts.,3,"FR-05, FR-16, NFR-08","GEO-17, GEO-21"
+C1-B,Beknazar,High,5,Android build and rights,15,Scope review,Three cards open by ID. Clean build starts.,3,"FR-01, NFR-07 (setup)","GEO-17, GEO-21"
+C2-M,Meirzhan,High,6,Prepare card UI and manual search,15,C1,Open the correct card and retry.,3,"FR-04, FR-05 (UI preparation)","GEO-20, GEO-23"
+C2-B,Beknazar,High,6,Camera and matching,15,C1,Open the correct card and retry.,3,"FR-01, FR-02, FR-03, FR-17, NFR-02, NFR-06, NFR-07","GEO-20, GEO-23"
+C3-M,Meirzhan,High,7–8,"Chat, sources and final FR-04 card verification (TC-04)",30,"C1, C2","Verify the FR-04 card, open a source, decline a missing fact and discard a stale reply.",4,"FR-04, FR-06, FR-07, FR-08, FR-14, NFR-05","GEO-22, GEO-24"
+C3-B,Beknazar,High,7–8,Client integration,30,"C1, C2","Verify the FR-04 card, open a source, decline a missing fact and discard a stale reply.",4,"FR-06, FR-08 (integration)","GEO-22, GEO-24"
+C4-M,Meirzhan,High,9,Score answers and privacy,15,C3,Log 20 photo trials and 18 questions.,5,"FR-07 (measurement), NFR-01, NFR-02 (retention check), NFR-03","GEO-18, GEO-25"
+C4-B,Beknazar,High,9,Photo trials,15,C3,Log 20 photo trials and 18 questions.,5,"FR-02, FR-03 (measurement)","GEO-18, GEO-25"
+C5-M,Meirzhan,Normal,10,Demo and reserve,15,C4,Reproduce build and report gaps.,5,Regression and demonstration,"GEO-26, GEO-27"
+C5-B,Beknazar,Normal,10,Build and reserve,15,C4,Reproduce build and report gaps.,5,Regression and demonstration,"GEO-26, GEO-27"

@@ -1,0 +1,6 @@
+﻿ID,Week,Work,Needs,M,B,Exit check,Sprint
+C1,5,"Records, API, image rights and setup",Scope review,15,15,Three cards open by ID. Clean build starts.,3
+C2,6,Photo matching and fallback,C1,15,15,Open the correct card and retry.,3
+C3,7–8,"Chat, citations and integration","C1, C2",30,30,"Verify the FR-04 card, open a source, decline a missing fact and discard a stale reply.",4
+C4,9,Pilot checks and fixes,C3,15,15,Log 20 photo trials and 18 questions.,5
+C5,10,Retest and demo,C4,15,15,Reproduce build and report gaps.,5
