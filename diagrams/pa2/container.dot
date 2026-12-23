@@ -1,0 +1,20 @@
+digraph G {
+graph[bgcolor="white",pad=.18,nodesep=.36,ranksep=.45]
+node[shape=box,style="rounded,filled",fontname="Liberation Sans",fontsize=14,color="#427086",fontcolor="#12334b",fillcolor="#eff5fa",margin=".18,.12"]
+edge[fontname="Liberation Sans",fontsize=12,color="#395d70",fontcolor="#224c60",arrowsize=.75]
+
+visitor [label="Visitor",shape=ellipse,fillcolor="white"]
+app [label="Mobile application\nReact Native + Expo on Android\nScan, search, confirm and chat",fillcolor="#dff4ed"]
+api [label="Backend API\nPython, FastAPI, OpenAPI\nValidate request and route by ID",fillcolor="#dcecf8"]
+match [label="AI service: recognition\nImage embeddings, rank candidate places"]
+chat [label="AI service: guide\nSelect one verified passage or refuse"]
+db [label="Database\nPostgreSQL + PostGIS + pgvector\nPlaces, reference images and passages",shape=cylinder]
+ext [label="External model provider\nLater study only",fillcolor="#ffeed6"]
+visitor -> app [label=" photo, name or question",dir=both]
+app -> api [label=" HTTPS / JSON, photo with optional GPS",dir=both]
+api -> match [label=" photo, GPS / IDs, scores",dir=both]
+api -> chat [label=" ID, language, question / quote, source",dir=both]
+match -> db [label=" SQL: reference vectors",dir=both]
+chat -> db [label=" SQL: scoped passages",dir=both]
+chat -> ext [label=" approved text only",style=dashed]
+}
