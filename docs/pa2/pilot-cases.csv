@@ -1,0 +1,39 @@
+﻿Case,Group,Site,Language,Fixture ID,Question or file,Expected passage ID,Expected outcome,Control result,Control ms,Scoped result,Scoped ms,Build,Device,Network,Run ID,Evidence,Status
+P01,Known photo,Charyn Canyon,,,,,Top 1 matches site,,,,,,,,,,Planned
+P02,Known photo,Charyn Canyon,,,,,Top 1 matches site,,,,,,,,,,Planned
+P03,Known photo,Charyn Canyon,,,,,Top 1 matches site,,,,,,,,,,Planned
+P04,Known photo,Charyn Canyon,,,,,Top 1 matches site,,,,,,,,,,Planned
+P05,Known photo,Charyn Canyon,,,,,Top 1 matches site,,,,,,,,,,Planned
+Q01,Supported,Charyn Canyon,en,,,,Correct quote and source,,,,,,,,,,Planned
+Q02,Supported,Charyn Canyon,en,,,,Correct quote and source,,,,,,,,,,Planned
+Q03,Unsupported,Charyn Canyon,en,,,,Refusal,,,,,,,,,,Planned
+Q04,Supported,Charyn Canyon,ru,,,,Correct quote and source,,,,,,,,,,Planned
+Q05,Supported,Charyn Canyon,ru,,,,Correct quote and source,,,,,,,,,,Planned
+Q06,Unsupported,Charyn Canyon,ru,,,,Refusal,,,,,,,,,,Planned
+P06,Known photo,Kolsai Lakes,,,,,Top 1 matches site,,,,,,,,,,Planned
+P07,Known photo,Kolsai Lakes,,,,,Top 1 matches site,,,,,,,,,,Planned
+P08,Known photo,Kolsai Lakes,,,,,Top 1 matches site,,,,,,,,,,Planned
+P09,Known photo,Kolsai Lakes,,,,,Top 1 matches site,,,,,,,,,,Planned
+P10,Known photo,Kolsai Lakes,,,,,Top 1 matches site,,,,,,,,,,Planned
+Q07,Supported,Kolsai Lakes,en,,,,Correct quote and source,,,,,,,,,,Planned
+Q08,Supported,Kolsai Lakes,en,,,,Correct quote and source,,,,,,,,,,Planned
+Q09,Unsupported,Kolsai Lakes,en,,,,Refusal,,,,,,,,,,Planned
+Q10,Supported,Kolsai Lakes,ru,,,,Correct quote and source,,,,,,,,,,Planned
+Q11,Supported,Kolsai Lakes,ru,,,,Correct quote and source,,,,,,,,,,Planned
+Q12,Unsupported,Kolsai Lakes,ru,,,,Refusal,,,,,,,,,,Planned
+P11,Known photo,Lake Kaindy,,,,,Top 1 matches site,,,,,,,,,,Planned
+P12,Known photo,Lake Kaindy,,,,,Top 1 matches site,,,,,,,,,,Planned
+P13,Known photo,Lake Kaindy,,,,,Top 1 matches site,,,,,,,,,,Planned
+P14,Known photo,Lake Kaindy,,,,,Top 1 matches site,,,,,,,,,,Planned
+P15,Known photo,Lake Kaindy,,,,,Top 1 matches site,,,,,,,,,,Planned
+Q13,Supported,Lake Kaindy,en,,,,Correct quote and source,,,,,,,,,,Planned
+Q14,Supported,Lake Kaindy,en,,,,Correct quote and source,,,,,,,,,,Planned
+Q15,Unsupported,Lake Kaindy,en,,,,Refusal,,,,,,,,,,Planned
+Q16,Supported,Lake Kaindy,ru,,,,Correct quote and source,,,,,,,,,,Planned
+Q17,Supported,Lake Kaindy,ru,,,,Correct quote and source,,,,,,,,,,Planned
+Q18,Unsupported,Lake Kaindy,ru,,,,Refusal,,,,,,,,,,Planned
+P16,Unknown photo,Outside pilot,,,,,Reject,,,,,,,,,,Planned
+P17,Unknown photo,Outside pilot,,,,,Reject,,,,,,,,,,Planned
+P18,Unknown photo,Outside pilot,,,,,Reject,,,,,,,,,,Planned
+P19,Unknown photo,Outside pilot,,,,,Reject,,,,,,,,,,Planned
+P20,Unknown photo,Outside pilot,,,,,Reject,,,,,,,,,,Planned

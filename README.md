@@ -40,7 +40,7 @@ GeoGuide combines these in one application and answers only from a verified know
 | Jambyl Region | Aisha Bibi Mausoleum, Akyrtas Palace Complex |
 | Mangystau Region | Bozzhyra Tract |
 
-Eight of the twelve objects are deliberately less visited places for which structured information is harder to find. Whether general tools (Google Maps, Lens, ChatGPT) cover them poorly is a hypothesis that is tested in Sprint 2 (see docs/09, coverage-gap check), not a finding.
+Eight of the twelve objects are deliberately less visited places for which structured information is harder to find. Whether general tools (Google Maps, Lens, ChatGPT) cover them poorly is a hypothesis that will be tested in the diploma collection phase (see docs/09, coverage-gap check), not a finding.
 
 **In scope:** recognition of the pilot objects with confidence threshold and fallback; AI chat over the knowledge base with sources and refusal; arrival notifications with adjustable distance; interest-based recommendations; saved places; backend API, database and mobile client.
 
