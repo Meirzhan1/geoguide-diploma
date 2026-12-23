@@ -1,0 +1,29 @@
+Python 3.14.2
+charyn Which river runs through Charyn Canyon? The Charyn River runs through Charyn Canyon in Kazakhstan. [ch-01] https://en.wikipedia.org/wiki/Charyn_Canyon
+kolsai On which slope is Kolsai Lakes National Park? Kolsay Lakes National Park lies on the northern slope of the Tian Shan mountains. [ko-01] https://en.wikipedia.org/wiki/Kolsay_Lakes_National_Park
+kaindy When did Lake Kaindy form? Lake Kaindy formed after a landslide in 1911. [ka-01] https://en.wikipedia.org/wiki/Lake_Kaindy
+charyn When did Lake Kaindy form? I could not find this in the verified sources, so I will not guess.
+kaindy What is the ticket price? I could not find this in the verified sources, so I will not guess.
+test_ambiguity (test_guide.Checks.test_ambiguity) ... ok
+test_baseline (test_guide.Checks.test_baseline) ... ok
+test_blank (test_guide.Checks.test_blank) ... ok
+test_date (test_guide.Checks.test_date) ... ok
+test_filter (test_guide.Checks.test_filter) ... ok
+test_lang (test_guide.Checks.test_lang) ... ok
+test_missing_selection (test_guide.Checks.test_missing_selection) ... ok
+test_missing_ticket_price (test_guide.Checks.test_missing_ticket_price) ... ok
+test_no_source (test_guide.Checks.test_no_source) ... ok
+test_paraphrase_limit (test_guide.Checks.test_paraphrase_limit) ... ok
+test_pilot_landmarks (test_guide.Checks.test_pilot_landmarks) ... ok
+test_same_place_conflict (test_guide.Checks.test_same_place_conflict) ... ok
+test_source (test_guide.Checks.test_source) ... ok
+test_storage_unavailable (test_guide.Checks.test_storage_unavailable) ... ok
+test_switch (test_guide.Checks.test_switch) ... ok
+test_unknown (test_guide.Checks.test_unknown) ... ok
+test_whitespace_source (test_guide.Checks.test_whitespace_source) ... ok
+test_wrong_landmark_cannot_leak (test_guide.Checks.test_wrong_landmark_cannot_leak) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.005s
+
+OK
