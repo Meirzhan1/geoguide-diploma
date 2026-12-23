@@ -58,7 +58,7 @@ Both students are full-stack developers and can work on any component. Each work
 
 ## Current Status
 
-**Stage: analysis and design (first pre-defense, 24 October 2026).** No runnable code yet.
+**Stage: analysis and design (first pre-defense, 24 October 2026).** No application code yet, only an isolated [retrieval experiment](poc/pa2/README.md).
 
 - [x] Project proposal and scope ([docs/01](docs/01_Project_Proposal.docx))
 - [x] Evidence of relevance ([docs/02](docs/02_Evidence_of_Relevance.docx))
@@ -103,6 +103,7 @@ geoguide-diploma/
 ├── src/          # application code, by component
 ├── docs/         # proposal, reviews, comparisons, requirements, architecture, plans
 ├── diagrams/     # editable sources and exports
+├── poc/          # isolated experiments with their own tests
 ├── tests/        # automated tests and test materials
 ├── config/       # dependency definitions and configuration examples
 └── README.md
@@ -110,7 +111,14 @@ geoguide-diploma/
 
 ## Setup, Execution, and Testing
 
-Instructions will be added as soon as runnable code is available.
+The first runnable experiment is the [landmark-scoped retrieval proof of concept](poc/pa2/README.md) (Python 3.10+, no dependencies):
+
+```
+python -B poc/pa2/guide.py
+python -B -m unittest discover -s poc/pa2 -v
+```
+
+Instructions for the application will be added with its code.
 
 ## Contributing Workflow
 
