@@ -58,7 +58,7 @@ Both students are full-stack developers and can work on any component. Each work
 
 ## Current Status
 
-**Stage: MTR implementation.** The first FastAPI service and `/health` route are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The pilot database schema is ready for migration. The database-backed cards, Android client and recognition flow are still in progress.
+**Stage: MTR implementation.** The FastAPI service, three sourced pilot cards and database schema are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The Android client and recognition flow are still in progress.
 
 - [x] Project proposal and scope ([docs/01](docs/01_Project_Proposal.docx))
 - [x] Evidence of relevance ([docs/02](docs/02_Evidence_of_Relevance.docx))
@@ -142,7 +142,7 @@ Run the route smoke check from the repository root:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
 ```
 
-The [landmark card contract](docs/api/landmark-card.md) defines the stable pilot UUIDs and example responses for Android review. GEO-33 delivers the live card endpoint.
+The [landmark card contract](docs/api/landmark-card.md) defines the stable pilot UUIDs and example responses for Android review. GEO-33 implements the live card endpoint.
 
 ### Pilot database (GEO-30)
 
@@ -157,6 +157,36 @@ docker compose exec -T db psql -U geoguide -d geoguide -v ON_ERROR_STOP=1 -f /wo
 The migration runs once against an empty database. The check reports `GEO-30 constraint check passed`; it inserts only synthetic fixtures and rolls them back. The database is available on `127.0.0.1:5433` for future backend integration. Run `docker compose down` to stop it; keep the named volume so the schema remains available.
 
 The migration follows [the PA2 data model](diagrams/pa2/data.md). It adds `place`, `passage` and `reference_image`, with required foreign keys, source metadata and the planned indexes. The image embedding column is deferred until the recognition model and vector size are chosen.
+
+### Pilot card import and API (GEO-33)
+
+With the database running and its GEO-30 migration already applied, install the new Python dependencies and import the [validated pilot data](data/pilot/README.md):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe data/pilot/validate.py
+.\.venv\Scripts\python.exe -m src.backend.import_pilot
+.\.venv\Scripts\python.exe -m uvicorn src.backend.main:app --host 127.0.0.1 --port 8000
+```
+
+The importer reads the local `.env` created for Docker Compose (or `DATABASE_URL` if set) and commits all records in one transaction. Re-running it updates the same UUIDs without duplicates. If GEO-31's `data/pilot/reference_images.json` and licensed files are present, their metadata is imported too; otherwise the import reports zero reference images.
+
+In another PowerShell window, use one of the agreed UUIDs:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/places/3d7b0c6f-bd88-4a2a-9539-14e395e66f0e
+```
+
+For the database integration tests, first create a separate disposable test database and apply the same migration to it (once only):
+
+```powershell
+docker compose exec -T db createdb -U geoguide geoguide_test
+docker compose exec -T db psql -U geoguide -d geoguide_test -v ON_ERROR_STOP=1 -f /workspace/db/migrations/001_pilot_schema.sql
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
+```
+
+The integration tests require a database named exactly `geoguide_test`; they truncate only its three pilot tables. Set `TEST_DATABASE_URL` if the test database is on another host or port. Do not point it at a database containing data you need to keep. The image import test is skipped until GEO-31's files are installed.
 
 ## Contributing Workflow
 
