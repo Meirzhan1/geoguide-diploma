@@ -58,7 +58,7 @@ Both students are full-stack developers and can work on any component. Each work
 
 ## Current Status
 
-**Stage: analysis and design (first pre-defense, 24 October 2026).** No application code yet, only an isolated [retrieval experiment](poc/pa2/README.md).
+**Stage: MTR implementation.** The first FastAPI service and `/health` route are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The database-backed cards, Android client and recognition flow are still in progress.
 
 - [x] Project proposal and scope ([docs/01](docs/01_Project_Proposal.docx))
 - [x] Evidence of relevance ([docs/02](docs/02_Evidence_of_Relevance.docx))
@@ -70,7 +70,7 @@ Both students are full-stack developers and can work on any component. Each work
 - [x] UX prototype (clickable HTML prototype, see Links)
 - [x] Verification and evaluation plan ([docs/09](docs/09_Verification_and_Evaluation_Plan.docx))
 - [x] Project management and risks ([docs/10](docs/10_Project_Management_and_Risks.docx))
-- [ ] Implementation
+- [ ] Implementation (FastAPI skeleton started)
 
 ## Technologies (proposed)
 
@@ -118,7 +118,31 @@ python -B poc/pa2/guide.py
 python -B -m unittest discover -s poc/pa2 -v
 ```
 
-Instructions for the application will be added with its code.
+### FastAPI backend (GEO-28)
+
+From the repository root in Windows PowerShell, using Python 3.14:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn src.backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Keep the server running. In a second PowerShell window:
+
+```powershell
+Invoke-WebRequest http://127.0.0.1:8000/health | Select-Object StatusCode, Content
+```
+
+Expected response: HTTP 200 and `{"status":"ok"}`. Open `http://127.0.0.1:8000/docs` to try the health check in Swagger UI. Stop the server with Ctrl+C.
+
+Run the route smoke check from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
+```
+
+The [landmark card contract](docs/api/landmark-card.md) defines the stable pilot UUIDs and example responses for Android review. GEO-33 delivers the live card endpoint.
 
 ## Contributing Workflow
 
