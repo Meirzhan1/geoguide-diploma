@@ -1,0 +1,53 @@
+{
+  "dataset_version": "pilot-2026-12-25",
+  "passages": [
+    {
+      "id": "f75f9532-8b87-52d7-b0f2-37b5ca015952",
+      "place_id": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+      "language": "en",
+      "body": "The Valley of Castles is a section of Charyn Canyon with rock formations resembling towers and fortresses.",
+      "source_ref": "https://kazakhstan.travel/en/attractions/1026",
+      "verified_on": "2026-12-25"
+    },
+    {
+      "id": "3dbcf4e0-5e49-5ca8-924c-4d0457e74306",
+      "place_id": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+      "language": "ru",
+      "body": "Долина замков — часть Чарынского каньона со скалами, напоминающими башни и крепостные стены.",
+      "source_ref": "https://kazakhstan.travel/ru/attractions/1026",
+      "verified_on": "2026-12-25"
+    },
+    {
+      "id": "a8b87ee7-17bc-53c9-8b5c-3c4140f8bd08",
+      "place_id": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+      "language": "en",
+      "body": "Lower Kolsai is one of three Kolsai Lakes and lies in a coniferous mountain gorge.",
+      "source_ref": "https://kazakhstan.travel/en/attractions/89",
+      "verified_on": "2026-12-25"
+    },
+    {
+      "id": "87497ba8-ed58-5faf-b8d9-60a784e65c4a",
+      "place_id": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+      "language": "ru",
+      "body": "Нижний Кольсай — самое доступное из трёх Кольсайских озёр.",
+      "source_ref": "https://kazakhstan.travel/ru/news/chto-posmotret-v-almatinskoy-oblasti",
+      "verified_on": "2026-12-25"
+    },
+    {
+      "id": "b81341af-75c3-542a-af7c-766411da8cf9",
+      "place_id": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+      "language": "en",
+      "body": "Lake Kaindy formed after an earthquake-triggered landslide in 1911; submerged spruce trunks remain visible.",
+      "source_ref": "https://kazakhstan.travel/en/attractions/68",
+      "verified_on": "2026-12-25"
+    },
+    {
+      "id": "dab4ebd8-e5fc-5a53-9510-4c85d6d1d9a2",
+      "place_id": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+      "language": "ru",
+      "body": "Озеро Каинды возникло после землетрясения и вызванного им обвала в 1911 году; из воды выступают стволы елей.",
+      "source_ref": "https://kazakhstan.travel/ru/attractions/68",
+      "verified_on": "2026-12-25"
+    }
+  ]
+}

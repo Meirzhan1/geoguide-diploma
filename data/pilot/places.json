@@ -1,0 +1,60 @@
+{
+  "dataset_version": "pilot-2026-12-25",
+  "places": [
+    {
+      "id": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+      "name_en": "Charyn Canyon",
+      "name_ru": "Чарынский каньон",
+      "category": "canyon",
+      "status": "pilot",
+      "latitude": 43.35292,
+      "longitude": 79.06817,
+      "coordinate_scope": "Valley of Castles representative point within Charyn Canyon",
+      "summary": "A canyon in Almaty Region whose Valley of Castles section is known for tower-like rock formations.",
+      "opening_hours": null,
+      "opening_hours_note": "No visitor opening hours are published on the checked attraction page; confirm access with the park.",
+      "source_urls": [
+        "https://kazakhstan.travel/en/attractions/1026",
+        "https://kazakhstan.travel/ru/attractions/1026"
+      ],
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+      "name_en": "Kolsai Lakes",
+      "name_ru": "Кольсайские озёра",
+      "category": "lake_system",
+      "status": "pilot",
+      "latitude": 42.99024,
+      "longitude": 78.32647,
+      "coordinate_scope": "Lower Kolsai (Kolsai-1) representative point for the lake system",
+      "summary": "A group of mountain lakes in Almaty Region; this map point marks the accessible Lower Kolsai Lake.",
+      "opening_hours": null,
+      "opening_hours_note": "No visitor opening hours are published on the checked attraction pages; confirm access with the park.",
+      "source_urls": [
+        "https://kazakhstan.travel/en/attractions/67",
+        "https://kazakhstan.travel/en/attractions/89",
+        "https://kazakhstan.travel/ru/news/chto-posmotret-v-almatinskoy-oblasti"
+      ],
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+      "name_en": "Lake Kaindy",
+      "name_ru": "Озеро Каинды",
+      "category": "lake",
+      "status": "pilot",
+      "latitude": 42.9844,
+      "longitude": 78.46577,
+      "coordinate_scope": "Lake Kaindy",
+      "summary": "A mountain lake in Almaty Region known for spruce trunks rising above the water.",
+      "opening_hours": null,
+      "opening_hours_note": "No visitor opening hours are published on the checked attraction page; confirm access with the park.",
+      "source_urls": [
+        "https://kazakhstan.travel/en/attractions/68",
+        "https://kazakhstan.travel/ru/attractions/68"
+      ],
+      "checked_on": "2026-12-25"
+    }
+  ]
+}
