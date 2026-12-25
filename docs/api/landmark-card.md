@@ -1,6 +1,6 @@
 # Landmark card contract
 
-Proposed for Android review in GEO-28. GEO-33 implements the database-backed endpoint. Keep these UUIDs stable across imports, builds and mobile releases.
+Drafted for Android integration in GEO-28 and implemented as a database-backed endpoint in GEO-33. Keep these UUIDs stable across imports, builds and mobile releases.
 
 | GEO-24 identifier | Place | UUID |
 |---|---|---|
