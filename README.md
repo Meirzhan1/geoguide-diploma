@@ -58,7 +58,7 @@ Both students are full-stack developers and can work on any component. Each work
 
 ## Current Status
 
-**Stage: MTR implementation.** The first FastAPI service and `/health` route are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The database-backed cards, Android client and recognition flow are still in progress.
+**Stage: MTR implementation.** The first FastAPI service and `/health` route are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The pilot database schema is ready for migration. The database-backed cards, Android client and recognition flow are still in progress.
 
 - [x] Project proposal and scope ([docs/01](docs/01_Project_Proposal.docx))
 - [x] Evidence of relevance ([docs/02](docs/02_Evidence_of_Relevance.docx))
@@ -143,6 +143,20 @@ Run the route smoke check from the repository root:
 ```
 
 The [landmark card contract](docs/api/landmark-card.md) defines the stable pilot UUIDs and example responses for Android review. GEO-33 delivers the live card endpoint.
+
+### Pilot database (GEO-30)
+
+Start Docker Desktop. Copy `.env.example` to `.env` in the repository root and replace the placeholder `POSTGRES_PASSWORD` with a local development password. The `.env` file is ignored by Git. From the repository root:
+
+```powershell
+docker compose up --wait -d db
+docker compose exec -T db psql -U geoguide -d geoguide -v ON_ERROR_STOP=1 -f /workspace/db/migrations/001_pilot_schema.sql
+docker compose exec -T db psql -U geoguide -d geoguide -v ON_ERROR_STOP=1 -f /workspace/db/checks/pilot_schema_check.sql
+```
+
+The migration runs once against an empty database. The check reports `GEO-30 constraint check passed`; it inserts only synthetic fixtures and rolls them back. The database is available on `127.0.0.1:5433` for future backend integration. Run `docker compose down` to stop it; keep the named volume so the schema remains available.
+
+The migration follows [the PA2 data model](diagrams/pa2/data.md). It adds `place`, `passage` and `reference_image`, with required foreign keys, source metadata and the planned indexes. The image embedding column is deferred until the recognition model and vector size are chosen.
 
 ## Contributing Workflow
 
