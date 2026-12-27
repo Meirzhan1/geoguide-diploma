@@ -3,9 +3,10 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from src.backend.db import connect_database
+from src.backend.guide import answer
 from src.backend.recognition import MAX_UPLOAD_BYTES, recognize, warm_up_in_background
 
 
@@ -116,4 +117,50 @@ async def recognize_photo(file: UploadFile = File(...)) -> RecognitionResult:
         place_id=result.place_id,
         similarity=result.similarity,
         margin=result.margin,
+    )
+
+
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=1000)
+
+
+class AskRequest(BaseModel):
+    place_id: UUID
+    question: str = Field(min_length=1, max_length=500)
+    language: Literal["en", "ru"] = "en"
+    history: list[ChatTurn] = Field(default_factory=list, max_length=20)
+
+
+class AskResponse(BaseModel):
+    status: Literal["answered", "no_evidence"]
+    place_id: UUID
+    topic: Literal["history", "location", "overview"] | None
+    answer: str | None
+    passage_id: UUID | None
+    source_url: str | None
+
+
+@app.post("/ask", response_model=AskResponse)
+def ask_guide(request: AskRequest) -> AskResponse:
+    with connect_database() as connection:
+        if connection.execute("SELECT 1 FROM place WHERE id = %s", (request.place_id,)).fetchone() is None:
+            raise HTTPException(status_code=404, detail="Place not found")
+        passages = connection.execute(
+            """
+            SELECT id, body, source_ref FROM passage
+            WHERE place_id = %s AND language = %s
+            ORDER BY id
+            """,
+            (request.place_id, request.language),
+        ).fetchall()
+    previous = [turn.content for turn in request.history if turn.role == "user"]
+    result = answer(str(request.place_id), request.question, passages, previous)
+    return AskResponse(
+        status=result.status,
+        place_id=request.place_id,
+        topic=result.topic,
+        answer=result.text,
+        passage_id=result.passage_id,
+        source_url=result.source_url,
     )
