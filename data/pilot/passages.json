@@ -18,6 +18,38 @@
       "verified_on": "2026-12-25"
     },
     {
+      "id": "c1054d9c-d0ac-525d-98c3-a53b38ae4fe7",
+      "place_id": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+      "language": "en",
+      "body": "Charyn Canyon is formed from sedimentary rocks about 12 million years old. It lies within Charyn National Park, established on 23 February 2004.",
+      "source_ref": "https://www.gov.kz/article/7442?lang=en",
+      "verified_on": "2026-12-27"
+    },
+    {
+      "id": "e9feefb5-f92d-5f2f-9940-d86a2904963b",
+      "place_id": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+      "language": "ru",
+      "body": "Чарынский каньон сложен осадочными породами возрастом около 12 миллионов лет. Он находится на территории Чарынского национального парка, созданного 23 февраля 2004 года.",
+      "source_ref": "https://www.gov.kz/org/sud/press/article/details/20640",
+      "verified_on": "2026-12-27"
+    },
+    {
+      "id": "de46a5f4-b685-5c1b-8b84-285e32b4596b",
+      "place_id": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+      "language": "en",
+      "body": "Charyn Canyon lies in Almaty Region, about 195 km east of Almaty, within Charyn National Park.",
+      "source_ref": "https://www.gov.kz/article/7442?lang=en",
+      "verified_on": "2026-12-27"
+    },
+    {
+      "id": "0c7e8b27-54af-54b8-a454-dcefb40eed8c",
+      "place_id": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+      "language": "ru",
+      "body": "Чарынский каньон расположен в Алматинской области, примерно в 195 км к востоку от Алматы, на территории Чарынского национального парка.",
+      "source_ref": "https://www.gov.kz/org/sud/press/article/details/20640",
+      "verified_on": "2026-12-27"
+    },
+    {
       "id": "a8b87ee7-17bc-53c9-8b5c-3c4140f8bd08",
       "place_id": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
       "language": "en",
@@ -34,6 +66,38 @@
       "verified_on": "2026-12-25"
     },
     {
+      "id": "1af2497f-4a66-525b-9834-f8d96121c06d",
+      "place_id": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+      "language": "en",
+      "body": "Kolsai Lakes National Park was established in 2007. The park protects a landscape of mountain lakes and coniferous forests.",
+      "source_ref": "https://www.gov.kz/org/ecogeo/press/news/details/1241088?lang=ru",
+      "verified_on": "2026-12-27"
+    },
+    {
+      "id": "92562e5b-ebac-5e07-ae70-9b225b86d910",
+      "place_id": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+      "language": "ru",
+      "body": "Национальный парк «Көлсай көлдері» был создан в 2007 году. На его территории находятся горные озёра и хвойные леса.",
+      "source_ref": "https://www.gov.kz/org/ecogeo/press/news/details/1241088?lang=ru",
+      "verified_on": "2026-12-27"
+    },
+    {
+      "id": "df9a1ba8-8f1b-5e51-82e9-ce985f954eb5",
+      "place_id": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+      "language": "en",
+      "body": "The Kolsai Lakes are three mountain lakes in the northern Tian Shan, in Almaty Region.",
+      "source_ref": "https://www.gov.kz/org/almobl/press/media/details/449?lang=en",
+      "verified_on": "2026-12-27"
+    },
+    {
+      "id": "d927fb60-c9e1-5947-aabe-f0ee17f83221",
+      "place_id": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+      "language": "ru",
+      "body": "Кольсайские озёра — три горных озера в северном Тянь-Шане, в Алматинской области.",
+      "source_ref": "https://www.gov.kz/org/almobl/press/media/details/449?lang=en",
+      "verified_on": "2026-12-27"
+    },
+    {
       "id": "b81341af-75c3-542a-af7c-766411da8cf9",
       "place_id": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
       "language": "en",
@@ -48,6 +112,22 @@
       "body": "Озеро Каинды возникло после землетрясения и вызванного им обвала в 1911 году; из воды выступают стволы елей.",
       "source_ref": "https://kazakhstan.travel/ru/attractions/68",
       "verified_on": "2026-12-25"
+    },
+    {
+      "id": "d6e1c694-0e2e-52f5-8c8d-3ff36b912918",
+      "place_id": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+      "language": "en",
+      "body": "Lake Kaindy lies in the Tian Shan mountains at about 1,900 metres above sea level.",
+      "source_ref": "https://kazakhstan.travel/en/attractions/68",
+      "verified_on": "2026-12-27"
+    },
+    {
+      "id": "be1b46b2-90cb-5b63-a80e-5d29ed21383f",
+      "place_id": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+      "language": "ru",
+      "body": "Озеро Каинды расположено в горах Тянь-Шаня на высоте около 1900 метров над уровнем моря.",
+      "source_ref": "https://kazakhstan.travel/ru/attractions/68",
+      "verified_on": "2026-12-27"
     }
   ]
 }
