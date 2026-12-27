@@ -58,7 +58,7 @@ Both students are full-stack developers and can work on any component. Each work
 
 ## Current Status
 
-**Stage: MTR implementation.** The FastAPI service, three sourced pilot cards and database schema are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The [Android client](src/mobile/README.md) opens the three cards by ID. `POST /recognize` matches an uploaded photo to one of the three places or returns `unknown` ([GEO-36](data/recognition/README.md)); the Android scan flow (GEO-37) is in progress.
+**Stage: MTR implementation.** The FastAPI service, three sourced pilot cards and database schema are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The [Android client](src/mobile/README.md) opens the three cards by ID. `POST /recognize` matches an uploaded photo to one of the three places or returns `unknown` ([GEO-36](data/recognition/README.md)); the Android app sends a selected photo there and opens the card after the visitor confirms the place (GEO-37).
 
 - [x] Project proposal and scope ([docs/01](docs/01_Project_Proposal.docx))
 - [x] Evidence of relevance ([docs/02](docs/02_Evidence_of_Relevance.docx))
@@ -198,7 +198,7 @@ curl.exe -F "file=@data/recognition/photos/kaindy/4ff480496a152201.jpg;type=imag
 
 The response is `{"status": "recognized", "place_id": "<UUID>", ...}` or `{"status": "unknown", "place_id": null, ...}`; open the card with `GET /places/{place_id}` only after the visitor confirms. Contract: [docs/api/recognition.md](docs/api/recognition.md). Model, data splits, thresholds and held-out results: [data/recognition/README.md](data/recognition/README.md).
 
-### Android app (GEO-29, GEO-34)
+### Android app (GEO-29, GEO-34, GEO-37)
 
 See [src/mobile/README.md](src/mobile/README.md) for prerequisites, the build commands and the backend URL for an emulator or a phone.
 

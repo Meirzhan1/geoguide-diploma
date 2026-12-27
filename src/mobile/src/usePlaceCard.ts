@@ -28,13 +28,18 @@ export function usePlaceCard(apiUrl: string) {
     if (selectedId) void select(selectedId);
   }, [select, selectedId]);
 
-  useEffect(
-    () => () => {
-      current.current?.abort();
-      current.current = null;
-    },
-    [],
-  );
+  const cancel = useCallback(() => {
+    current.current?.abort();
+    current.current = null;
+  }, []);
 
-  return { selectedId, state, select, retry };
+  const clear = useCallback(() => {
+    cancel();
+    setSelectedId(null);
+    setState({ status: 'idle' });
+  }, [cancel]);
+
+  useEffect(() => cancel, [cancel]);
+
+  return { selectedId, state, select, retry, clear };
 }
