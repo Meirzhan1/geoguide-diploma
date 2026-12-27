@@ -58,7 +58,7 @@ Both students are full-stack developers and can work on any component. Each work
 
 ## Current Status
 
-**Stage: MTR implementation.** The FastAPI service, three sourced pilot cards and database schema are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The [Android client](src/mobile/README.md) opens the three cards by ID. The recognition flow is still in progress.
+**Stage: MTR implementation.** The FastAPI service, three sourced pilot cards and database schema are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The [Android client](src/mobile/README.md) opens the three cards by ID. `POST /recognize` matches an uploaded photo to one of the three places or returns `unknown` ([GEO-36](data/recognition/README.md)); the Android scan flow (GEO-37) is in progress.
 
 - [x] Project proposal and scope ([docs/01](docs/01_Project_Proposal.docx))
 - [x] Evidence of relevance ([docs/02](docs/02_Evidence_of_Relevance.docx))
@@ -186,7 +186,17 @@ docker compose exec -T db psql -U geoguide -d geoguide_test -v ON_ERROR_STOP=1 -
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-The integration tests require a database named exactly `geoguide_test`; they truncate only its three pilot tables. Set `TEST_DATABASE_URL` if the test database is on another host or port. Do not point it at a database containing data you need to keep. The image import test is skipped until GEO-31's files are installed.
+The integration tests require a database named exactly `geoguide_test`; they truncate only its three pilot tables. Set `TEST_DATABASE_URL` if the test database is on another host or port. Do not point it at a database containing data you need to keep. The reference image import test uses the GEO-31 files in `data/pilot/images/`.
+
+### Photo recognition (GEO-36)
+
+Install the updated requirements (`pip install -r requirements.txt` adds NumPy, OpenCV and python-multipart), then start the API as above. Example request:
+
+```powershell
+curl.exe -F "file=@data/recognition/photos/kaindy/4ff480496a152201.jpg;type=image/jpeg" http://127.0.0.1:8000/recognize
+```
+
+The response is `{"status": "recognized", "place_id": "<UUID>", ...}` or `{"status": "unknown", "place_id": null, ...}`; open the card with `GET /places/{place_id}` only after the visitor confirms. Contract: [docs/api/recognition.md](docs/api/recognition.md). Model, data splits, thresholds and held-out results: [data/recognition/README.md](data/recognition/README.md).
 
 ### Android app (GEO-29, GEO-34)
 

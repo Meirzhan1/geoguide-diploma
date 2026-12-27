@@ -74,6 +74,17 @@ class PlaceIntegrationTest(unittest.TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertEqual(response.json(), {"detail": "Place not found"})
 
+    def test_recognized_photo_opens_matching_card(self):
+        with open("data/recognition/photos/kaindy/4ff480496a152201.jpg", "rb") as photo:
+            result = self.client.post("/recognize", files={"file": ("photo.jpg", photo, "image/jpeg")}).json()
+        self.assertEqual(result["status"], "recognized")
+        card = self.client.get(f"/places/{result['place_id']}")
+        self.assertEqual(card.status_code, 200)
+        self.assertEqual(card.json()["name"], "Lake Kaindy")
+        with open("data/recognition/photos/unknown/baiterek-nabijan.jpg", "rb") as photo:
+            unknown = self.client.post("/recognize", files={"file": ("photo.jpg", photo, "image/jpeg")}).json()
+        self.assertEqual(unknown, {**unknown, "status": "unknown", "place_id": None})
+
     def test_repeated_import_does_not_duplicate(self):
         before = self.counts()
         import_records(*self.records, conninfo=self.test_url)

@@ -1,0 +1,601 @@
+{
+  "validation": {
+    "split": "validation",
+    "photos": 33,
+    "pilot_photos": 27,
+    "unknown_photos": 6,
+    "thresholds": {
+      "min_similarity": 0.77,
+      "min_margin": 0.015
+    },
+    "per_place": {
+      "Charyn Canyon": {
+        "correct": 6,
+        "missed": 1
+      },
+      "Kolsai Lakes": {
+        "correct": 9,
+        "missed": 1
+      },
+      "Lake Kaindy": {
+        "correct": 9,
+        "missed": 1
+      },
+      "Unknown place": {
+        "refused": 6
+      }
+    },
+    "pilot_correct": 24,
+    "pilot_wrong_place": 0,
+    "pilot_refused": 3,
+    "unknown_refused": 6,
+    "unknown_false_accept": 0,
+    "split_problems": [],
+    "details": [
+      {
+        "file": "data/recognition/photos/charyn/597630213f2256d5.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.9297,
+        "margin": 0.1599,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/2abfbb408b1088c5.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.894,
+        "margin": 0.1925,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/b4520df7b0c61a52.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.8583,
+        "margin": 0.0537,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/fab65b682f6f05b5.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.8501,
+        "margin": 0.1375,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/b9905b33eb609ebb.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.9288,
+        "margin": 0.1877,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/57ecc490e58b464a.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.773,
+        "margin": 0.0414,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/de27aad81c5a13b7.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": null,
+        "similarity": 0.7667,
+        "margin": 0.0049,
+        "outcome": "missed"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/2f8cc95f0e9ff328.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.9032,
+        "margin": 0.0635,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/7c5cba4c08d15f60.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.9401,
+        "margin": 0.0506,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/16da5485bb2dc892.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.931,
+        "margin": 0.0433,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/385f8acc43757d1e.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.7948,
+        "margin": 0.0199,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/8e7fcfe231f0139e.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.7842,
+        "margin": 0.0266,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/fb3c8102b03dd125.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.889,
+        "margin": 0.1073,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/adc6aa0b0deb42b8.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.8317,
+        "margin": 0.0284,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/13c742bb8a6129c2.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": null,
+        "similarity": 0.7741,
+        "margin": 0.0131,
+        "outcome": "missed"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/cd22de03cecf5f27.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.9077,
+        "margin": 0.0428,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/b1de69889d48bbc5.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.9216,
+        "margin": 0.0619,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/5a0d740464f8b4fe.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8418,
+        "margin": 0.0491,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/38ca731a2ae607ed.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8147,
+        "margin": 0.0453,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/ee56705d7dcd7b35.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.9186,
+        "margin": 0.0651,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/534774376a738e9a.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8064,
+        "margin": 0.0642,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/2a3d35d482476d5d.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": null,
+        "similarity": 0.7818,
+        "margin": 0.0077,
+        "outcome": "missed"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/31d823326b2e2007.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.7867,
+        "margin": 0.0646,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/d0dee319e526b6f0.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8841,
+        "margin": 0.0296,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/93cc8655c00ab897.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8971,
+        "margin": 0.0367,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/864ff368cef977e9.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8937,
+        "margin": 0.0552,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/a82bd5ece21e7868.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8401,
+        "margin": 0.0238,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/unknown/aisha-bibi.jpg",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.6679,
+        "margin": 0.0029,
+        "outcome": "refused"
+      },
+      {
+        "file": "data/recognition/photos/unknown/big-almaty-lake.jpg",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.7848,
+        "margin": 0.0108,
+        "outcome": "refused"
+      },
+      {
+        "file": "data/recognition/photos/unknown/tamgaly.jpg",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.7489,
+        "margin": 0.112,
+        "outcome": "refused"
+      },
+      {
+        "file": "data/recognition/photos/unknown/hazret-sultan.jpg",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.698,
+        "margin": 0.0134,
+        "outcome": "refused"
+      },
+      {
+        "file": "data/recognition/photos/unknown/shymbulak.jpg",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.8551,
+        "margin": 0.0002,
+        "outcome": "refused"
+      },
+      {
+        "file": "data/recognition/photos/unknown/kok-tobe.jpg",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.614,
+        "margin": 0.0066,
+        "outcome": "refused"
+      }
+    ]
+  },
+  "test": {
+    "split": "test",
+    "photos": 33,
+    "pilot_photos": 27,
+    "unknown_photos": 6,
+    "thresholds": {
+      "min_similarity": 0.77,
+      "min_margin": 0.015
+    },
+    "per_place": {
+      "Charyn Canyon": {
+        "correct": 5,
+        "missed": 2
+      },
+      "Kolsai Lakes": {
+        "correct": 8,
+        "missed": 2
+      },
+      "Lake Kaindy": {
+        "correct": 9,
+        "missed": 1
+      },
+      "Unknown place": {
+        "false_accept": 3,
+        "refused": 3
+      }
+    },
+    "pilot_correct": 22,
+    "pilot_wrong_place": 0,
+    "pilot_refused": 5,
+    "unknown_refused": 3,
+    "unknown_false_accept": 3,
+    "split_problems": [],
+    "details": [
+      {
+        "file": "data/recognition/photos/charyn/f900d107356c9efd.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.85,
+        "margin": 0.0371,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/94d8d62c4e2e91aa.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": null,
+        "similarity": 0.8124,
+        "margin": 0.0126,
+        "outcome": "missed"
+      },
+      {
+        "file": "data/recognition/photos/charyn/342b8ea5d823a3fe.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": null,
+        "similarity": 0.6649,
+        "margin": 0.0173,
+        "outcome": "missed"
+      },
+      {
+        "file": "data/recognition/photos/charyn/bb4df3c4126b8b9a.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.896,
+        "margin": 0.1811,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/2c62b1d3ae10c3f0.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.9101,
+        "margin": 0.1711,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/3597999de79e6d95.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.8507,
+        "margin": 0.0624,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/charyn/b55268f4853d0d58.jpg",
+        "expected": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "predicted": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+        "similarity": 0.8094,
+        "margin": 0.118,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/19b27e1c784c8bff.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.8543,
+        "margin": 0.0582,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/8ac85d141d199be1.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": null,
+        "similarity": 0.8087,
+        "margin": 0.0081,
+        "outcome": "missed"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/e31577fffdae73a9.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.8662,
+        "margin": 0.0226,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/4b60e52138f404a4.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.8816,
+        "margin": 0.0517,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/f6ef53fc740b9f49.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": null,
+        "similarity": 0.8592,
+        "margin": 0.0116,
+        "outcome": "missed"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/e6474ce114b343e5.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.8343,
+        "margin": 0.0408,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/4a8c2755e62722c7.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.901,
+        "margin": 0.0824,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/426f3329c221215c.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.906,
+        "margin": 0.0663,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/2138d77efdf2cd48.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.8072,
+        "margin": 0.0349,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kolsai/bf2e7397bb9bb09a.jpg",
+        "expected": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.9358,
+        "margin": 0.0697,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/9570449986a1016d.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8531,
+        "margin": 0.0298,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/4ff480496a152201.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.9276,
+        "margin": 0.0774,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/bc92bb13effd86c4.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": null,
+        "similarity": 0.7846,
+        "margin": 0.009,
+        "outcome": "missed"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/81817f65dfe6356d.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.9083,
+        "margin": 0.0798,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/5d10029d3c442b74.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8836,
+        "margin": 0.0153,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/0336756250bf0ae8.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8882,
+        "margin": 0.0524,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/80adb798ddb97ae2.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8535,
+        "margin": 0.0386,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/03a21898b235855f.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8431,
+        "margin": 0.0545,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/392b52c00973846d.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.7877,
+        "margin": 0.0513,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/kaindy/6d320068043d26ed.jpg",
+        "expected": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8514,
+        "margin": 0.0152,
+        "outcome": "correct"
+      },
+      {
+        "file": "data/recognition/photos/unknown/medeu.jpg",
+        "expected": null,
+        "predicted": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+        "similarity": 0.8393,
+        "margin": 0.0215,
+        "outcome": "false_accept"
+      },
+      {
+        "file": "data/recognition/photos/unknown/issyk-lake.jpg",
+        "expected": null,
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.8773,
+        "margin": 0.0904,
+        "outcome": "false_accept"
+      },
+      {
+        "file": "data/recognition/photos/unknown/yasawi.jpg",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.6099,
+        "margin": 0.0279,
+        "outcome": "refused"
+      },
+      {
+        "file": "data/recognition/photos/unknown/burabay.jpg",
+        "expected": null,
+        "predicted": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+        "similarity": 0.8289,
+        "margin": 0.0196,
+        "outcome": "false_accept"
+      },
+      {
+        "file": "data/recognition/photos/unknown/kapchagay.jpg",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.6448,
+        "margin": 0.005,
+        "outcome": "refused"
+      },
+      {
+        "file": "data/recognition/photos/unknown/baiterek-nabijan.jpg",
+        "expected": null,
+        "predicted": null,
+        "similarity": 0.5552,
+        "margin": 0.0088,
+        "outcome": "refused"
+      }
+    ]
+  }
+}
