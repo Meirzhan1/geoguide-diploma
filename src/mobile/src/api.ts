@@ -41,7 +41,7 @@ async function request<T>(
   try {
     const response = await fetch(url, {
       ...init,
-      headers: { Accept: 'application/json' },
+      headers: { Accept: 'application/json', ...(init.headers as Record<string, string> | undefined) },
       signal: controller.signal,
     });
     return await read(response);
@@ -98,6 +98,50 @@ export function recognizePhoto(
       if (reply.status === 'unknown') return { status: 'unknown' };
       if (reply.status === 'recognized' && reply.place_id) {
         return { status: 'recognized', placeId: reply.place_id };
+      }
+      return { status: 'error' };
+    },
+  );
+}
+
+export type GuideTurn = { role: 'user' | 'assistant'; content: string };
+
+export type GuideResult =
+  | { status: 'answered'; answer: string; sourceUrl: string; passageId: string }
+  | { status: 'no_evidence' }
+  | { status: 'error' };
+
+const GUIDE_TIMEOUT_MS = 10_000;
+
+export function askGuide(
+  apiUrl: string,
+  placeId: string,
+  question: string,
+  history: GuideTurn[],
+  signal: AbortSignal,
+): Promise<GuideResult> {
+  return request<GuideResult>(
+    `${apiUrl}/ask`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ place_id: placeId, question, language: /[А-Яа-яЁё]/.test(question) ? 'ru' : 'en', history: history.slice(-20) }),
+    },
+    signal,
+    GUIDE_TIMEOUT_MS,
+    async (response) => {
+      if (!response.ok) return { status: 'error' };
+      const reply = (await response.json()) as {
+        status: string;
+        place_id: string;
+        answer: string | null;
+        source_url: string | null;
+        passage_id: string | null;
+      };
+      if (reply.place_id !== placeId) return { status: 'error' };
+      if (reply.status === 'no_evidence') return { status: 'no_evidence' };
+      if (reply.status === 'answered' && reply.answer && reply.source_url && reply.passage_id) {
+        return { status: 'answered', answer: reply.answer, sourceUrl: reply.source_url, passageId: reply.passage_id };
       }
       return { status: 'error' };
     },
