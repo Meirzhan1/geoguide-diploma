@@ -1,0 +1,47 @@
+{
+  "dataset_version": "pilot-2026-12-25",
+  "images": [
+    {
+      "id": "8c8a94f2-eca4-5b07-8ab8-219b36834950",
+      "place_id": "3d7b0c6f-bd88-4a2a-9539-14e395e66f0e",
+      "file_path": "data/pilot/images/charyn-01.jpg",
+      "viewpoint": "View over Charyn Canyon from the rim, with layered red rock walls",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creator": "Марал Ануарбековна",
+      "taken_on": "2023-06-28",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%A8%D0%B0%D1%80%D1%8B%D0%BD_%D1%88%D0%B0%D1%82%D2%9B%D0%B0%D0%BB%D1%8B.jpg",
+      "changes": "Resized copy",
+      "attribution": "\"Шарын шатқалы.jpg\" by Марал Ануарбековна, Wikimedia Commons, CC BY-SA 4.0, resized",
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "b6ad810f-b589-57a4-b32a-e7bf2dcbbe27",
+      "place_id": "d9aa30f4-a28b-4605-b69d-c6d6ecdb7884",
+      "file_path": "data/pilot/images/kolsai-01.jpg",
+      "viewpoint": "Lake surface from the shore, with spruce forest and a green slope on the right",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creator": "Deenahuiotsuda",
+      "taken_on": "2022-07-08",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D1%81%D0%B0%D0%B9.jpg",
+      "changes": "Resized copy",
+      "attribution": "\"Колсай.jpg\" by Deenahuiotsuda, Wikimedia Commons, CC BY-SA 4.0, resized",
+      "checked_on": "2026-12-27"
+    },
+    {
+      "id": "4d4b0e47-b36e-5d4c-922c-244acbec736b",
+      "place_id": "f03b7766-1e31-4a90-9185-d5d8d553fc66",
+      "file_path": "data/pilot/images/kaindy-01.jpg",
+      "viewpoint": "Submerged spruce trunks from the shore in cloudy weather",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "creator": "Katariyakartikey",
+      "taken_on": "2024-06-13",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kaindy_lake.jpg",
+      "changes": "Resized copy",
+      "attribution": "\"Kaindy lake.jpg\" by Katariyakartikey, Wikimedia Commons, CC0 1.0, resized",
+      "checked_on": "2026-12-27"
+    }
+  ]
+}
