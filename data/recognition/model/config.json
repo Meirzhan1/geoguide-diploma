@@ -1,0 +1,11 @@
+{
+  "model": "MobileNetV2 1.0 (ImageNet), ONNX Model Zoo mobilenetv2-12.onnx, opset 12",
+  "model_file": "data/recognition/model/mobilenetv2-12.onnx",
+  "embedding": "1280-d global average pool (tensor 464), mean of photo and mirror, L2-normalised",
+  "matching": "per-place maximum cosine similarity to reference photos",
+  "min_similarity": 0.77,
+  "min_margin": 0.015,
+  "validation_correct_known": "24/27",
+  "validation_unknown_refused": "6/6",
+  "chosen_on": "2026-12-27"
+}
