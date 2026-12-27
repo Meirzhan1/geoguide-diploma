@@ -1,6 +1,6 @@
 # GeoGuide Android app
 
-React Native app built with Expo SDK 58 as a development build. It covers GEO-29 (build setup), GEO-34 (place cards by ID), GEO-37 (photo recognition) and GEO-41 (AI guide chat).
+React Native app built with Expo SDK 58 as a development build. It covers GEO-29 (build setup), GEO-34 (place cards by ID), GEO-37 (photo recognition), GEO-40 (design system) and GEO-41 (AI guide chat).
 
 ## Prerequisites
 
@@ -46,6 +46,10 @@ Set `EXPO_PUBLIC_API_URL` in `src/mobile/.env`. No source change is needed. Rest
 For Wi-Fi, allow port 8000 through the Windows firewall on private networks only. The development build accepts plain HTTP. A release build needs an HTTPS address.
 
 `EXPO_PUBLIC_` values are embedded in the app, so never put a key or password there.
+
+## Design
+
+`src/theme.ts` holds the design tokens: colours, spacing, corner radius, type and the 48 dp touch target. Icons come from Ionicons through `src/Icon.tsx`. The photos in `assets/places` are copies of the licensed GEO-31 images. Each one must be shown with its attribution from `src/places.ts`.
 
 ## Photo recognition
 
