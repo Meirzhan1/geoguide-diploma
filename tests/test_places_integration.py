@@ -3,6 +3,7 @@
 import copy
 import os
 import unittest
+from uuid import UUID
 
 import psycopg
 from fastapi.testclient import TestClient
@@ -61,7 +62,7 @@ class PlaceIntegrationTest(unittest.TestCase):
                 self.assertEqual(card["coordinates"]["latitude"], place["latitude"])
                 self.assertEqual(card["coordinates"]["longitude"], place["longitude"])
                 self.assertIsNone(card["opening_hours"])
-                expected_facts = [row for row in passages
+                expected_facts = [row for row in sorted(passages, key=lambda row: UUID(row["id"]))
                                   if row["place_id"] == place["id"] and row["language"] == "en"]
                 self.assertEqual(
                     card["facts"],

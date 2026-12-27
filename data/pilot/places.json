@@ -15,7 +15,9 @@
       "opening_hours_note": "No visitor opening hours are published on the checked attraction page; confirm access with the park.",
       "source_urls": [
         "https://kazakhstan.travel/en/attractions/1026",
-        "https://kazakhstan.travel/ru/attractions/1026"
+        "https://kazakhstan.travel/ru/attractions/1026",
+        "https://www.gov.kz/article/7442?lang=en",
+        "https://www.gov.kz/org/sud/press/article/details/20640"
       ],
       "checked_on": "2026-12-25"
     },
@@ -34,7 +36,9 @@
       "source_urls": [
         "https://kazakhstan.travel/en/attractions/67",
         "https://kazakhstan.travel/en/attractions/89",
-        "https://kazakhstan.travel/ru/news/chto-posmotret-v-almatinskoy-oblasti"
+        "https://kazakhstan.travel/ru/news/chto-posmotret-v-almatinskoy-oblasti",
+        "https://www.gov.kz/org/ecogeo/press/news/details/1241088?lang=ru",
+        "https://www.gov.kz/org/almobl/press/media/details/449?lang=en"
       ],
       "checked_on": "2026-12-25"
     },
