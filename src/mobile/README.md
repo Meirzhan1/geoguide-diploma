@@ -1,6 +1,6 @@
 # GeoGuide Android app
 
-React Native app built with Expo SDK 58 as a development build. It covers GEO-29 (build setup), GEO-34 (place cards by ID) and GEO-37 (photo recognition).
+React Native app built with Expo SDK 58 as a development build. It covers GEO-29 (build setup), GEO-34 (place cards by ID), GEO-37 (photo recognition) and GEO-41 (AI guide chat).
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ npm run android
 
 The `android/` folder is generated and ignored by Git. Change native settings in `app.json`.
 
-After pulling a change to `app.json` or a native package, such as the GEO-37 photo picker, rebuild from `src/mobile`:
+After pulling a change to `app.json` or a native package, such as the GEO-37 photo picker or the GEO-41 icon font, rebuild from `src/mobile`:
 
 ```powershell
 npm ci
@@ -56,6 +56,10 @@ For Wi-Fi, allow port 8000 through the Windows firewall on private networks only
 
 Recognition can confuse other mountain lakes with Kolsai or Kaindy, so keep the confirmation step. Connection failures show Retry, which sends the same photo again. Files that the server rejects (HTTP 413, 415 and 422) ask for another photo.
 
+## AI guide
+
+The Guide tab sends a question about the selected place to `POST /ask` ([contract](../../docs/api/guide.md)). An answer is a verified passage with a link to its source. `no_evidence` is shown as a refusal. Questions with Cyrillic letters are sent with language `ru`. Switching the place clears the conversation, and a late reply for the previous place is ignored.
+
 ## Checks
 
 ```powershell
@@ -63,7 +67,7 @@ npm run typecheck
 npm test
 ```
 
-The tests replace the network. They cover the three UUIDs, all card fields, missing hours, a delayed reply after switching places, HTTP 404, Retry after a connection failure and a card with the wrong ID. The recognition tests cover confirmation, unknown photos, Retry, duplicate taps, late replies and rejected files.
+The tests replace the network. They cover the three UUIDs, all card fields, missing hours, a delayed reply after switching places, HTTP 404, Retry after a connection failure and a card with the wrong ID. The recognition tests cover confirmation, unknown photos, Retry, duplicate taps, late replies and rejected files. The guide tests cover an answer with its source, a refusal, Retry and a late reply after switching places.
 
 ## Manual check on Android
 
@@ -78,3 +82,7 @@ Record the Android version, device or emulator, app commit, backend commit and a
 | Choose a new photo of each pilot place | The app asks "Is this ...?" with the right name. The card opens only after confirmation. |
 | Choose a photo of another place | The app says that the place could not be identified and opens no card. |
 | Stop the backend, choose a photo, restart the backend and press Retry | An error appears first. Retry then recognizes the same photo. |
+| Open the Guide tab and ask a suggested question for each place | An answer about that place appears with a source link. |
+| Ask "What is the ticket price?" | The guide refuses and does not guess. |
+| Ask a question in Russian | The answer is in Russian. |
+| Switch tabs and return | The open card and the conversation are kept. |
