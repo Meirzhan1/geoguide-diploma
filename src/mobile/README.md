@@ -1,6 +1,6 @@
 # GeoGuide Android app
 
-React Native app built with Expo SDK 58 as a development build. It covers GEO-29 (build setup).
+React Native app built with Expo SDK 58 as a development build. It covers GEO-29 (build setup) and GEO-34 (place cards by ID).
 
 ## Prerequisites
 
@@ -46,7 +46,7 @@ npm run typecheck
 npm test
 ```
 
-The tests cover the first screen and validation of the backend URL.
+The tests replace the network. They cover the three UUIDs, all card fields, missing hours, a delayed reply after switching places, HTTP 404, Retry after a connection failure and a card with the wrong ID.
 
 ## Manual check on Android
 
@@ -54,4 +54,7 @@ Record the Android version, device or emulator, app commit, backend commit and a
 
 | Step | Expected result |
 |---|---|
-| Launch the app | The GeoGuide screen shows the configured server address and does not crash. |
+| Launch the app | The GeoGuide screen lists three places and does not crash. |
+| Open each place in turn | The card matches `GET /places/{id}` for that place and shows "Hours unavailable". |
+| Stop the backend and select a place | A connection message and Retry appear. |
+| Restart the backend and press Retry | The selected card opens without restarting the app. |

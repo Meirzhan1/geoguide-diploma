@@ -58,7 +58,7 @@ Both students are full-stack developers and can work on any component. Each work
 
 ## Current Status
 
-**Stage: MTR implementation.** The FastAPI service, three sourced pilot cards and database schema are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The [Android client](src/mobile/README.md) builds and shows its first screen. Place cards and the recognition flow are still in progress.
+**Stage: MTR implementation.** The FastAPI service, three sourced pilot cards and database schema are runnable. The isolated [retrieval experiment](poc/pa2/README.md) is also available. The [Android client](src/mobile/README.md) opens the three cards by ID. The recognition flow is still in progress.
 
 - [x] Project proposal and scope ([docs/01](docs/01_Project_Proposal.docx))
 - [x] Evidence of relevance ([docs/02](docs/02_Evidence_of_Relevance.docx))
@@ -188,7 +188,7 @@ docker compose exec -T db psql -U geoguide -d geoguide_test -v ON_ERROR_STOP=1 -
 
 The integration tests require a database named exactly `geoguide_test`; they truncate only its three pilot tables. Set `TEST_DATABASE_URL` if the test database is on another host or port. Do not point it at a database containing data you need to keep. The image import test is skipped until GEO-31's files are installed.
 
-### Android app (GEO-29)
+### Android app (GEO-29, GEO-34)
 
 See [src/mobile/README.md](src/mobile/README.md) for prerequisites, the build commands and the backend URL for an emulator or a phone.
 
