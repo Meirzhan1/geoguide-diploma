@@ -18,6 +18,15 @@
     },
     "platforms": [
       "android"
+    ],
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ]
   }
 }

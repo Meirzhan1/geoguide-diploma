@@ -1,17 +1,34 @@
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { ActionButton } from './ActionButton';
 import { PlaceCardView } from './PlaceCardView';
-import { PILOT_PLACES } from './places';
+import { PILOT_PLACES, type PilotPlace } from './places';
+import { RecognitionPanel } from './RecognitionPanel';
 import { colors } from './theme';
 import { usePlaceCard } from './usePlaceCard';
+import { useRecognition } from './useRecognition';
 
 export function HomeScreen({ apiUrl }: { apiUrl: string }) {
-  const { selectedId, state, select, retry } = usePlaceCard(apiUrl);
+  const { selectedId, state, select, retry, clear } = usePlaceCard(apiUrl);
+  // A new photo closes the open card, so an old card never sits next to a new result.
+  const recognition = useRecognition(apiUrl, clear);
+
+  const openCard = (place: PilotPlace) => {
+    recognition.reset();
+    void select(place.id);
+  };
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.title} accessibilityRole="header">GeoGuide</Text>
-      <Text style={styles.subtitle}>Choose a place to open its card.</Text>
+      <Text style={styles.subtitle}>Find a place from a photo or choose it from the list.</Text>
+
+      <RecognitionPanel
+        state={recognition.state}
+        onChoosePhoto={() => void recognition.choosePhoto()}
+        onRetry={recognition.retry}
+        onConfirm={openCard}
+      />
 
       <View style={styles.selector}>
         {PILOT_PLACES.map((place) => {
@@ -21,7 +38,7 @@ export function HomeScreen({ apiUrl }: { apiUrl: string }) {
               key={place.id}
               accessibilityRole="button"
               accessibilityState={{ selected }}
-              onPress={() => void select(place.id)}
+              onPress={() => openCard(place)}
               style={[styles.option, selected && styles.optionSelected]}
             >
               <Text style={[styles.optionText, selected && styles.optionTextSelected]}>
@@ -48,9 +65,7 @@ export function HomeScreen({ apiUrl }: { apiUrl: string }) {
           <Text style={styles.errorText}>
             Could not load this place. Check the connection to the GeoGuide server and try again.
           </Text>
-          <Pressable accessibilityRole="button" onPress={retry} style={styles.retry}>
-            <Text style={styles.retryText}>Retry</Text>
-          </Pressable>
+          <ActionButton label="Retry" kind="danger" onPress={retry} />
         </View>
       )}
       {state.status === 'ready' && <PlaceCardView card={state.card} />}
@@ -79,12 +94,4 @@ const styles = StyleSheet.create({
   loadingText: { color: colors.muted, fontSize: 16 },
   error: { backgroundColor: colors.errorSurface, borderRadius: 16, gap: 16, padding: 20 },
   errorText: { color: colors.errorText, fontSize: 16, lineHeight: 24 },
-  retry: {
-    alignItems: 'center',
-    backgroundColor: colors.errorText,
-    borderRadius: 12,
-    justifyContent: 'center',
-    minHeight: 48,
-  },
-  retryText: { color: colors.onAccent, fontSize: 16, fontWeight: '600' },
 });

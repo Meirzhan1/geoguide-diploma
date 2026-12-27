@@ -1,6 +1,6 @@
 # GeoGuide Android app
 
-React Native app built with Expo SDK 58 as a development build. It covers GEO-29 (build setup) and GEO-34 (place cards by ID).
+React Native app built with Expo SDK 58 as a development build. It covers GEO-29 (build setup), GEO-34 (place cards by ID) and GEO-37 (photo recognition).
 
 ## Prerequisites
 
@@ -25,6 +25,14 @@ npm run android
 
 The `android/` folder is generated and ignored by Git. Change native settings in `app.json`.
 
+After pulling a change to `app.json` or a native package, such as the GEO-37 photo picker, rebuild from `src/mobile`:
+
+```powershell
+npm ci
+npx expo prebuild --platform android --clean
+npm run android
+```
+
 ## Backend URL
 
 Set `EXPO_PUBLIC_API_URL` in `src/mobile/.env`. No source change is needed. Restart Metro after editing the file.
@@ -39,6 +47,15 @@ For Wi-Fi, allow port 8000 through the Windows firewall on private networks only
 
 `EXPO_PUBLIC_` values are embedded in the app, so never put a key or password there.
 
+## Photo recognition
+
+1. The visitor chooses a photo in the Android system picker. The app does not ask for camera or storage access.
+2. The app sends it as the `file` field to `POST /recognize` ([contract](../../docs/api/recognition.md)).
+3. For `recognized`, the app asks the visitor to confirm the place. Only then does it request `GET /places/{id}` with the returned UUID.
+4. For `unknown`, the app offers another photo or the place list and opens no card.
+
+Recognition can confuse other mountain lakes with Kolsai or Kaindy, so keep the confirmation step. Connection failures show Retry, which sends the same photo again. Files that the server rejects (HTTP 413, 415 and 422) ask for another photo.
+
 ## Checks
 
 ```powershell
@@ -46,7 +63,7 @@ npm run typecheck
 npm test
 ```
 
-The tests replace the network. They cover the three UUIDs, all card fields, missing hours, a delayed reply after switching places, HTTP 404, Retry after a connection failure and a card with the wrong ID.
+The tests replace the network. They cover the three UUIDs, all card fields, missing hours, a delayed reply after switching places, HTTP 404, Retry after a connection failure and a card with the wrong ID. The recognition tests cover confirmation, unknown photos, Retry, duplicate taps, late replies and rejected files.
 
 ## Manual check on Android
 
@@ -54,7 +71,10 @@ Record the Android version, device or emulator, app commit, backend commit and a
 
 | Step | Expected result |
 |---|---|
-| Launch the app | The GeoGuide screen lists three places and does not crash. |
+| Launch the app | The GeoGuide screen shows "Choose a photo" and three places and does not crash. |
 | Open each place in turn | The card matches `GET /places/{id}` for that place and shows "Hours unavailable". |
 | Stop the backend and select a place | A connection message and Retry appear. |
 | Restart the backend and press Retry | The selected card opens without restarting the app. |
+| Choose a new photo of each pilot place | The app asks "Is this ...?" with the right name. The card opens only after confirmation. |
+| Choose a photo of another place | The app says that the place could not be identified and opens no card. |
+| Stop the backend, choose a photo, restart the backend and press Retry | An error appears first. Retry then recognizes the same photo. |

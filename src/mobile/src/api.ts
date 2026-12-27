@@ -1,3 +1,5 @@
+import { photoUploadForm, type Photo } from './photo';
+
 export type PlaceCard = {
   id: string;
   name: string;
@@ -13,33 +15,91 @@ export type PlaceResult =
   | { status: 'not_found' }
   | { status: 'error' };
 
-const TIMEOUT_MS = 10_000;
+export type RecognitionResult =
+  | { status: 'recognized'; placeId: string }
+  | { status: 'unknown' }
+  | { status: 'rejected'; message: string }
+  | { status: 'error' };
 
-/** Requests one card. Every failure becomes a result, so callers never need try/catch. */
-export async function fetchPlace(
-  apiUrl: string,
-  placeId: string,
+const CARD_TIMEOUT_MS = 10_000;
+// The first upload can wait about 6 s while the server prepares its reference photos.
+const RECOGNITION_TIMEOUT_MS = 30_000;
+
+/** Every network failure, timeout or unreadable reply becomes an error result, never an exception. */
+async function request<T>(
+  url: string,
+  init: RequestInit,
   signal: AbortSignal,
-): Promise<PlaceResult> {
+  timeoutMs: number,
+  read: (response: Response) => Promise<T>,
+): Promise<T | { status: 'error' }> {
   const controller = new AbortController();
   const abort = () => controller.abort();
   signal.addEventListener('abort', abort);
   if (signal.aborted) abort();
-  const timer = setTimeout(abort, TIMEOUT_MS);
+  const timer = setTimeout(abort, timeoutMs);
   try {
-    const response = await fetch(`${apiUrl}/places/${placeId}`, {
+    const response = await fetch(url, {
+      ...init,
       headers: { Accept: 'application/json' },
       signal: controller.signal,
     });
-    if (response.status === 404) return { status: 'not_found' };
-    if (!response.ok) return { status: 'error' };
-    const card = (await response.json()) as PlaceCard;
-    // Never show a card for a place other than the one that was requested.
-    return card.id === placeId ? { status: 'ready', card } : { status: 'error' };
+    return await read(response);
   } catch {
     return { status: 'error' };
   } finally {
     clearTimeout(timer);
     signal.removeEventListener('abort', abort);
   }
+}
+
+export function fetchPlace(
+  apiUrl: string,
+  placeId: string,
+  signal: AbortSignal,
+): Promise<PlaceResult> {
+  return request<PlaceResult>(
+    `${apiUrl}/places/${placeId}`,
+    {},
+    signal,
+    CARD_TIMEOUT_MS,
+    async (response) => {
+      if (response.status === 404) return { status: 'not_found' };
+      if (!response.ok) return { status: 'error' };
+      const card = (await response.json()) as PlaceCard;
+      // Never show a card for a place other than the one that was requested.
+      return card.id === placeId ? { status: 'ready', card } : { status: 'error' };
+    },
+  );
+}
+
+const REJECTED: Record<number, string> = {
+  413: 'This photo is larger than 8 MB. Choose a smaller one.',
+  415: 'This file type is not supported. Choose a JPEG, PNG or WebP photo.',
+  422: 'This photo could not be read. Choose another one.',
+};
+
+/** Contract: docs/api/recognition.md. Only status and place_id drive the app. */
+export function recognizePhoto(
+  apiUrl: string,
+  photo: Photo,
+  signal: AbortSignal,
+): Promise<RecognitionResult> {
+  return request<RecognitionResult>(
+    `${apiUrl}/recognize`,
+    { method: 'POST', body: photoUploadForm(photo) },
+    signal,
+    RECOGNITION_TIMEOUT_MS,
+    async (response) => {
+      const message = REJECTED[response.status];
+      if (message) return { status: 'rejected', message };
+      if (!response.ok) return { status: 'error' };
+      const reply = (await response.json()) as { status: string; place_id: string | null };
+      if (reply.status === 'unknown') return { status: 'unknown' };
+      if (reply.status === 'recognized' && reply.place_id) {
+        return { status: 'recognized', placeId: reply.place_id };
+      }
+      return { status: 'error' };
+    },
+  );
 }
